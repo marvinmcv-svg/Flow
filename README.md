@@ -29,3 +29,8 @@ Then open http://localhost:8000. Serve it over HTTP: opening the file directly b
 
 ## Files
 `index.html` · `styles.css` · `app.js` · `assets/fonts` (Archivo variable, self-hosted) · `assets/ig` (scraped media, WebP and MP4)
+
+## Deployment (Cloudflare)
+Live at **https://flow-bolivia.marvinmcv.workers.dev**. It runs as the Cloudflare Worker `flow-bolivia` (source: `cloudflare/worker.js`).
+
+The Worker serves files from a pinned commit of this public repo and caches them at Cloudflare's edge. To publish changes, push them, update the commit SHA in `ORIGIN`, then redeploy the Worker. Making the repo private will take the site down.
