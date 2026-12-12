@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLOW · Se festeja, se brinda, se fluye</title>
+  <meta name="description" content="FLOW es la bebida de la juntada boliviana. 12% de puro sabor, bien frío, hecho en Santa Cruz. Solo para mayores de 18 años.">
+  <meta name="theme-color" content="#0B0B0B">
+  <meta property="og:title" content="FLOW · Se festeja, se brinda, se fluye">
+  <meta property="og:description" content="La bebida de la juntada boliviana. Bien fría, siempre.">
+  <meta property="og:image" content="assets/ig/post-septiembre.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-gated">
+
+<!-- ============ AGE GATE ============ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate__inner">
+    <svg class="gate__logo" viewBox="0 0 400 110" aria-hidden="true"><use href="#wordmark"/></svg>
+    <h2 id="gate-title" class="gate__title" data-i18n="gate.title">¿Tenés 18 años o más?</h2>
+    <p class="gate__text" data-i18n="gate.text">FLOW es una bebida alcohólica. Para entrar necesitás ser mayor de edad en tu país.</p>
+    <div class="gate__actions">
+      <button class="btn btn--green" id="gate-yes" data-i18n="gate.yes">Sí, soy mayor</button>
+      <button class="btn btn--ghost-light" id="gate-no" data-i18n="gate.no">Todavía no</button>
+    </div>
+    <p class="gate__denied" id="gate-denied" hidden data-i18n="gate.denied">Volvé cuando cumplas 18. FLOW te espera. 💚</p>
+    <p class="gate__legal" data-i18n="legal">El consumo de alcohol es dañino para la salud. Venta prohibida a menores de 18 años de edad.</p>
+  </div>
+</div>
+
+<!-- shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wordmark" viewBox="0 0 400 110">
+      <text x="200" y="92" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="104" font-stretch="125%" letter-spacing="-4" fill="currentColor" transform="skewX(-8) translate(6 0)" textLength="360" lengthAdjust="spacingAndGlyphs">FLOW</text>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 40 40">
+      <path d="M20 0c1.6 10.6 4.6 16.4 20 20-15.4 3.6-18.4 9.4-20 20C18.4 29.4 15.4 23.6 0 20 15.4 16.4 18.4 10.6 20 0z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7L4 17M9 4l3 3 3-3M9 20l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20c.6-3.6 3-5.5 5.5-5.5s4.9 1.9 5.5 5.5M14 15.2c.9-.5 1.9-.7 3-.7 2.2 0 4 1.6 4.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar" aria-label="Avisos">
+  <div class="marquee marquee--slow">
+    <div class="marquee__track">
+      <span data-i18n="topbar">Bien frío, siempre · Hecho en Santa Cruz, Bolivia · Tomá con responsabilidad · Si tomás, no manejes ·</span>
+      <span aria-hidden="true" data-i18n="topbar">Bien frío, siempre · Hecho en Santa Cruz, Bolivia · Tomá con responsabilidad · Si tomás, no manejes ·</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo" aria-label="FLOW inicio">
+    <svg viewBox="0 0 400 110"><use href="#wordmark"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="Principal">
+    <a class="pill" href="#sabores" data-i18n="nav.flavors">Sabores</a>
+    <a class="pill" href="#que-es" data-i18n="nav.about">¿Qué es FLOW?</a>
+    <a class="pill" href="#feed" data-i18n="nav.feed">Feed</a>
+    <a class="pill" href="#donde" data-i18n="nav.where">Dónde comprar</a>
+  </nav>
+  <div class="nav__right">
+    <button class="pill pill--round" id="lang" aria-label="Change language to English">EN</button>
+    <a class="pill pill--round" href="https://www.instagram.com/flowbolivia/" target="_blank" rel="noopener" aria-label="Instagram @flowbolivia">
+      <svg class="ico"><use href="#i-ig"/></svg>
+    </a>
+    <button class="pill pill--round nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <a href="#sabores" data-i18n="nav.flavors">Sabores</a>
+  <a href="#que-es" data-i18n="nav.about">¿Qué es FLOW?</a>
+  <a href="#feed" data-i18n="nav.feed">Feed</a>
+  <a href="#donde" data-i18n="nav.where">Dónde comprar</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero" data-flavor="verde" aria-label="FLOW">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <h1 class="hero__title">
+    <span class="hero__line hero__line--1" data-i18n="hero.l1">Se festeja</span>
+    <span class="hero__line hero__line--2" data-i18n="hero.l2">Se brinda</span>
+    <span class="hero__line hero__line--3" data-i18n="hero.l3">Se fluye</span>
+  </h1>
+
+  <div class="hero__stage">
+    <div class="hero__can" id="hero-can" aria-hidden="true"></div>
+    <svg class="spark spark--a" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark spark--b" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark spark--c" aria-hidden="true"><use href="#spark"/></svg>
+    <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <p class="hero__lede" data-i18n="hero.lede">La bebida de la juntada boliviana. Más calor, más planes, más amigos y siempre un FLOW bien frío para acompañar.</p>
+
+  <div class="hero__switch" role="group" aria-label="Elegí tu sabor">
+    <button class="arrow" id="prev" aria-label="Sabor anterior"><svg class="ico flip"><use href="#i-arrow"/></svg></button>
+    <button class="btn btn--flavor" id="flavor-name" aria-live="polite">FLOW Verde</button>
+    <button class="arrow" id="next" aria-label="Sabor siguiente"><svg class="ico"><use href="#i-arrow"/></svg></button>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="band band--black" aria-hidden="true">
+  <div class="marquee">
+    <div class="marquee__track marquee__track--big">
+      <span>SE FESTEJA <svg class="spark-inline"><use href="#spark"/></svg> SE BRINDA <svg class="spark-inline"><use href="#spark"/></svg> SE FLUYE <svg class="spark-inline"><use href="#spark"/></svg> QLCCQ <svg class="spark-inline"><use href="#spark"/></svg></span>
+      <span>SE FESTEJA <svg class="spark-inline"><use href="#spark"/></svg> SE BRINDA <svg class="spark-inline"><use href="#spark"/></svg> SE FLUYE <svg class="spark-inline"><use href="#spark"/></svg> QLCCQ <svg class="spark-inline"><use href="#spark"/></svg></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WHAT IS FLOW ============ -->
+<section class="about" id="que-es">
+  <div class="about__head">
+    <h2 class="display" data-i18n-html="about.title">¿FLOW?<br>¿Qué es eso?</h2>
+    <p class="about__aside" data-i18n="about.aside">(te contamos las cosas como son)</p>
+  </div>
+
+  <ol class="facts">
+    <li class="fact" style="--c: var(--green)">
+      <svg class="fact__ico"><use href="#i-snow"/></svg>
+      <h3 data-i18n="f1.t">Bien frío, siempre</h3>
+      <p data-i18n="f1.d">Hecho para el calor de Santa Cruz. Sacalo del hielo, abrilo y que empiece la juntada.</p>
+    </li>
+    <li class="fact" style="--c: var(--purple)">
+      <svg class="fact__ico"><use href="#i-drop"/></svg>
+      <h3 data-i18n="f2.t">12% sin vueltas</h3>
+      <p data-i18n="f2.d">Cuerpo de verdad y mucho sabor. Por eso se toma despacio, se comparte y se disfruta.</p>
+    </li>
+    <li class="fact" style="--c: var(--aqua)">
+      <svg class="fact__ico"><use href="#i-pin"/></svg>
+      <h3 data-i18n="f3.t">Orgullo cruceño</h3>
+      <p data-i18n="f3.d">Nacimos en Santa Cruz, con el verde y blanco en el corazón y la mirada en toda Bolivia.</p>
+    </li>
+    <li class="fact" style="--c: var(--pink)">
+      <svg class="fact__ico"><use href="#i-people"/></svg>
+      <h3 data-i18n="f4.t">Para la juntada</h3>
+      <p data-i18n="f4.d">Piscina, carnaval, previa o asado. FLOW es mejor con amigos y con alguien que maneje.</p>
+    </li>
+  </ol>
+
+  <div class="about__photos" aria-hidden="true">
+    <img src="assets/ig/post-septiembre.webp" alt="" class="about__photo about__photo--l" loading="lazy" width="900" height="1125">
+    <img src="assets/ig/post-sabor-verano.webp" alt="" class="about__photo about__photo--r" loading="lazy" width="900" height="1112">
+    <svg class="spark spark--d"><use href="#spark"/></svg>
+  </div>
+</section>
+
+<!-- ============ FLAVORS ============ -->
+<section class="flavors" id="sabores">
+  <div class="flavors__head">
+    <h2 class="display display--xl" data-i18n="flavors.title">Sabores</h2>
+    <div class="flavors__intro">
+      <p data-i18n="flavors.intro">Frescos, frutales, bien fríos y con colores que se ven desde la otra punta de la piscina.</p>
+      <a href="#donde" class="btn btn--black" data-i18n="flavors.cta">Dónde encontrar FLOW</a>
+    </div>
+  </div>
+  <div class="tiles" id="tiles"><!-- rendered by app.js --></div>
+</section>
+
+<!-- ============ PRODUCT DETAIL ============ -->
+<section class="detail" id="detalle" aria-live="polite">
+  <div class="detail__media">
+    <div class="detail__can" id="detail-can"></div>
+    <div class="sticker sticker--abv" id="detail-abv">12%</div>
+  </div>
+  <div class="detail__body">
+    <h2 class="detail__name" id="detail-name">FLOW Verde</h2>
+    <p class="detail__meta"><span id="detail-type">Bebida alcohólica saborizada</span> · <span id="detail-size">355 ml</span></p>
+    <p class="detail__desc" id="detail-desc"></p>
+    <dl class="detail__specs">
+      <div><dt data-i18n="spec.abv">Graduación</dt><dd id="spec-abv" class="num">12% Vol.</dd></div>
+      <div><dt data-i18n="spec.formats">Formatos</dt><dd id="spec-formats">Lata 355 ml</dd></div>
+      <div><dt data-i18n="spec.serve">Se sirve</dt><dd id="spec-serve">Bien frío, 2–4 °C</dd></div>
+    </dl>
+    <div class="detail__notes" id="detail-notes"></div>
+    <a href="#donde" class="btn btn--black btn--wide" id="detail-cta" data-i18n="detail.cta">Lo quiero en mi juntada</a>
+  </div>
+</section>
+
+<!-- ============ CAMPAIGN ============ -->
+<section class="campaign" id="campana">
+  <div class="campaign__type" aria-hidden="true">
+    <span>VOS PONÉS</span><span>LA JUNTADA</span><span class="outline">NOSOTROS</span><span>EL FLOW</span>
+  <div class="flower" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><path d="M100 18c18 0 28 16 26 34 16-10 36-4 42 13s-6 33-22 37c14 10 16 31 2 43s-34 8-42-6c-4 18-20 28-38 22s-24-26-14-42c-18 4-34-8-34-26s16-28 32-26C46 52 56 34 72 28c8-3 18-2 24 4 1-9 2-14 4-14z" fill="var(--green)" stroke="var(--ink)" stroke-width="3"/></svg>
+    <span data-i18n-html="flower">TENEMOS<br>LO QUE<br>NECESITÁS</span>
+  </div>
+  </div>
+  <div class="campaign__grid">
+    <figure class="campaign__reel">
+      <video id="reel" src="assets/ig/reel-se-vienen.mp4" poster="assets/ig/reel-poster.webp" muted loop playsinline preload="none" aria-label="Reel de FLOW: se vienen cositas"></video>
+      <button class="reel-sound" id="reel-sound" aria-label="Activar sonido" hidden><svg class="ico"><use href="#i-mute"/></svg></button>
+      <figcaption data-i18n="campaign.reel">Esta no se la vieron venir… se vienen cositas 🔥</figcaption>
+    </figure>
+    <div class="campaign__copy">
+      <h2 class="display" data-i18n-html="campaign.title">Si el verano tuviera un Pantone,<br>sería el de tu FLOW.</h2>
+      <p data-i18n="campaign.text">Aqua Splash, solcito y una lata bien fría. Ya sabés qué llevar a la próxima juntada.</p>
+      <img src="assets/ig/post-chuflay-aqua.webp" alt="Lata de FLOW Chuflay color Aqua Splash sobre agua de piscina" loading="lazy" width="900" height="1112">
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ FEED ============ -->
+<section class="feed" id="feed">
+  <div class="feed__head">
+    <a class="feed__handle" href="https://www.instagram.com/flowbolivia/" target="_blank" rel="noopener">@flowbolivia</a>
+    <h2 class="display" data-i18n="feed.title">Una dosis de FLOW en tu feed.</h2>
+  </div>
+  <ul class="feed__grid" id="feed-grid"><!-- rendered by app.js --></ul>
+  <a class="btn btn--black" href="https://www.instagram.com/flowbolivia/" target="_blank" rel="noopener">
+    <svg class="ico"><use href="#i-ig"/></svg> <span data-i18n="feed.cta">Seguinos en Instagram</span>
+  </a>
+</section>
+
+<!-- ============ WHERE TO BUY ============ -->
+<section class="where" id="donde">
+  <div class="where__copy">
+    <h2 class="display display--light" data-i18n-html="where.title">Encontrá FLOW<br>en toda Bolivia.</h2>
+    <p data-i18n="where.text">Estamos en licorerías, supermercados y tiendas de barrio. ¿Tenés un negocio y querés vender FLOW? Dejanos tus datos y un distribuidor te contacta.</p>
+    <ul class="cities" role="list">
+      <li>Santa Cruz</li><li>La Paz</li><li>Cochabamba</li><li>Sucre</li><li>Tarija</li><li>Montero</li>
+    </ul>
+  </div>
+
+  <form class="form" id="lead-form" novalidate>
+    <fieldset class="seg" aria-label="Tipo de contacto">
+      <legend class="sr-only" data-i18n="form.legend">¿Quién sos?</legend>
+      <label><input type="radio" name="kind" value="tienda" checked> <span data-i18n="form.store">Tengo un negocio</span></label>
+      <label><input type="radio" name="kind" value="fan"> <span data-i18n="form.fan">Soy fan</span></label>
+    </fieldset>
+
+    <div class="field">
+      <label for="f-name" data-i18n="form.name">Nombre</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required>
+      <p class="field__err" data-i18n="form.err.name">Contanos cómo te llamás.</p>
+    </div>
+    <div class="field">
+      <label for="f-phone" data-i18n="form.phone">WhatsApp</label>
+      <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+591 7xx xxx xx" required pattern="^\+?[0-9 ]{8,15}$">
+      <p class="field__err" data-i18n="form.err.phone">Poné un número válido, ej. +591 70012345.</p>
+    </div>
+    <div class="field">
+      <label for="f-city" data-i18n="form.city">Ciudad</label>
+      <select id="f-city" name="city" required>
+        <option value="" data-i18n="form.pick">Elegí tu ciudad</option>
+        <option>Santa Cruz</option><option>La Paz</option><option>El Alto</option><option>Cochabamba</option>
+        <option>Sucre</option><option>Tarija</option><option>Oruro</option><option>Potosí</option>
+        <option>Trinidad</option><option>Cobija</option><option>Montero</option>
+      </select>
+      <p class="field__err" data-i18n="form.err.city">Elegí una ciudad.</p>
+    </div>
+    <label class="check">
+      <input type="checkbox" name="adult" required>
+      <span data-i18n="form.adult">Confirmo que tengo 18 años o más.</span>
+    </label>
+    <p class="field__err field__err--check" data-i18n="form.err.adult">Necesitamos que confirmes tu edad.</p>
+
+    <button class="btn btn--green btn--wide" type="submit" id="f-submit">
+      <span data-i18n="form.submit">Quiero FLOW</span>
+      <svg class="ico"><use href="#i-arrow"/></svg>
+    </button>
+    <p class="form__ok" id="form-ok" role="status" hidden data-i18n="form.ok">¡Listo! Te escribimos por WhatsApp en menos de 48 horas. 💚</p>
+  </form>
+</section>
+
+<!-- ============ RESPONSIBLE ============ -->
+<section class="responsible">
+  <h2 class="display display--xl" data-i18n="resp.title">Fluí con cabeza.</h2>
+  <ul class="responsible__list">
+    <li data-i18n="resp.1">Si tomás, no manejes. Pedí un taxi o que maneje el amigo que no toma.</li>
+    <li data-i18n="resp.2">Alterná cada FLOW con agua. El calor no perdona.</li>
+    <li data-i18n="resp.3">Nunca a menores de 18. Nunca a embarazadas.</li>
+  </ul>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <svg class="footer__mark" viewBox="0 0 400 110" aria-hidden="true"><use href="#wordmark"/></svg>
+  <div class="footer__cols">
+    <div>
+      <p class="footer__h" data-i18n="footer.explore">Explorá</p>
+      <a href="#sabores" data-i18n="nav.flavors">Sabores</a>
+      <a href="#que-es" data-i18n="nav.about">¿Qué es FLOW?</a>
+      <a href="#donde" data-i18n="nav.where">Dónde comprar</a>
+    </div>
+    <div>
+      <p class="footer__h" data-i18n="footer.social">Redes</p>
+      <a href="https://www.instagram.com/flowbolivia/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div>
+      <p class="footer__h" data-i18n="footer.made">Hecho en</p>
+      <p>Santa Cruz de la Sierra, Bolivia</p>
+    </div>
+  </div>
+  <p class="footer__legal" data-i18n="legal">El consumo de alcohol es dañino para la salud. Venta prohibida a menores de 18 años de edad.</p>
+  <p class="footer__copy">© <span id="year">2026</span> FLOW Bolivia</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
